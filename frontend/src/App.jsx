@@ -14,6 +14,8 @@ import { authActions } from "./store/auth"
 import Wishlist from "./components/Profile/Wishlist"
 import UserOrderHistory from "./components/Profile/UserOrderHistory"
 import Settings from "./components/Profile/Settings"
+import AllOrders from "./pages/AllOrders"
+import AddBook from "./pages/AddBook"
 
 
 const App = () => {
@@ -38,7 +40,8 @@ const App = () => {
           <Route path ="/browse" element={<Browse/>} />
           <Route path ="/cart" element={<Cart/>} />
           <Route path ="/profile" element={<Profile/>}>
-            <Route index  element={ <Wishlist/> }/>
+            {role === "user" ? <Route index  element={ <Wishlist/> }/> : <Route index  element={ <AllOrders/> }/>}
+            {role == "admin" && <Route path="/profile/add-book" element={ <AddBook/> }/>}
             <Route path="/profile/orderHistory" element={ <UserOrderHistory/> }/>
             <Route path="/profile/settings" element={ <Settings/> }/>
           </Route>

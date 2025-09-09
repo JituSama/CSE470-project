@@ -19,9 +19,18 @@ const Profile = () => {
         fetch()
     }, []);
 
+    if (!Profile) {
+        return (
+            <div className="bg-zinc-900 px-2 md:px-12 flex flex-col md:flex-row h-screen py-8 gap-4 text-white">
+                <div>Loading...</div> {/* This will show until profile data is available */}
+            </div>
+        );
+    }
+
+
     return (
         <div className="bg-zinc-900 px-2 md:px-12 flex flex-col md:flex-row h-screen py-8 gap-4 text-white">
-            {!Profile} 
+
             {Profile && (
                 <>
                     <div className="w-full md:w-1/6">

@@ -37,20 +37,21 @@ router.post("/place-order", authenticateToken, async (req, res) => {
 //get order history of user
 router.get("/get-order-history", authenticateToken, async (req, res) => {
     try {
-        const {id} = req.headers
+        const { id } = req.headers
         const userData = await User.findById(id).populate({
             path: "orders",
-            populate: {path: "book"},
+            populate: { path: "book" },
         })
 
-        const orderData = userData.orders.reverse()
+        const ordersData = userData.orders.reverse();
         return res.json({
             status: "Success",
-            data: orderData,
+            data: ordersData,
         })
 
     } catch (error) {
-        res.status(500).json({message: "Internal server error"})
+        console.log(error)
+        return res.status(500).json({message: "Internal server error"})
     }
 })
 

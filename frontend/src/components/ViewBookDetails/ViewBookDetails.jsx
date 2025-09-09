@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react"
 import axios from "axios"
 import { GrLanguage } from "react-icons/gr";
-import { useParams } from "react-router-dom"
+import { useNavigate, useParams } from "react-router-dom"
 import { FaHeart } from "react-icons/fa";
 import { FaCartArrowDown } from "react-icons/fa6";
 import { useSelector } from "react-redux";
@@ -9,7 +9,9 @@ import { FaEdit } from "react-icons/fa";
 import { MdDelete } from "react-icons/md";
 
 const ViewBookDetails = () => {
+
     const{ id } = useParams()
+    const navigate = useNavigate()
     const isLoggedIn = useSelector((state) => state.auth.isLoggedIn)
     const role = useSelector((state) => state.auth.role)
     const [Data, setData] = useState()
@@ -43,6 +45,15 @@ const ViewBookDetails = () => {
             {headers}
         )
         alert(response.data.message)
+        
+    }
+    const deleteBook = async() => {
+        const response = await axios.delete(
+            "http://localhost:1000/api/v1/delete-book", 
+            {headers}
+        )
+        alert(response.data.message)
+        navigate("/browse")
     }
     return (
         <div className="px-12 py-8 bg-zinc-900 flex gap-8">
@@ -75,7 +86,7 @@ const ViewBookDetails = () => {
                                     <button className="w-12 h-12 bg-white rounded-full flex items-center justify-center hover:text-blue-500">
                                         <FaEdit size={30} className="bg-white rounded-full text-4xl"/>
                                     </button>
-                                    <button className="w-12 h-12 bg-white rounded-full flex items-center justify-center hover:text-red-500">
+                                    <button className="w-12 h-12 bg-white rounded-full flex items-center justify-center hover:text-red-500" onClick={deleteBook}>
                                         <MdDelete size={30} className="bg-white rounded-full text-4xl"/>
                                     </button>
                                 </div>
